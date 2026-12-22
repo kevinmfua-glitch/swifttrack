@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>ParcelPath — Track your delivery</title>
+  <style>
+    :root{--ink:#172a24;--muted:#74817c;--green:#176b4b;--lime:#c9f27a;--line:#e8ece9;--paper:#fff;--bg:#f7f8f6;--orange:#e9894a}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+    .top{height:76px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center}.nav{width:min(1120px,calc(100% - 48px));margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:760;font-size:19px;letter-spacing:-.5px}.brand-icon{width:34px;height:34px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:var(--lime)}.brand-icon svg{width:20px}.nav-right{display:flex;align-items:center;gap:28px;font-size:13px;color:#54635d}.nav-right a{color:inherit;text-decoration:none}.help{border:1px solid var(--line);border-radius:8px;padding:9px 14px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+    main{width:min(960px,calc(100% - 40px));margin:0 auto;padding:62px 0 78px}.eyebrow{display:flex;align-items:center;gap:8px;color:var(--green);font-size:11px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase}.eyebrow:before{content:"";width:20px;height:2px;background:var(--green)}h1{font-size:clamp(38px,6vw,58px);letter-spacing:-2.8px;line-height:1.08;margin:14px 0 14px;font-weight:740}.intro{font-size:16px;color:var(--muted);margin:0 0 31px}.search-card{background:var(--green);border-radius:16px;padding:24px;box-shadow:0 12px 30px #174c3518}.search-label{display:block;color:#e5f1e9;font-size:12px;font-weight:650;margin:0 0 10px}.search-row{display:flex;gap:10px}.search-row input{min-width:0;flex:1;height:54px;border:1px solid #ffffff55;background:#fff;border-radius:9px;padding:0 16px;font-size:15px;color:var(--ink);outline:none}.search-row input:focus{box-shadow:0 0 0 3px #c9f27a77}.search-row input::placeholder{color:#9aa49f}.track-btn{height:54px;padding:0 22px;border:0;border-radius:9px;background:var(--lime);color:#183829;font-weight:730;font-size:14px;cursor:pointer}.track-btn:hover{background:#d8ffa1}.search-note{margin:10px 0 0;color:#c1d7cc;font-size:11px}.search-note strong{color:#fff;font-weight:600}
+    .result{margin-top:27px;display:none}.result.show{display:block;animation:appear .35s ease}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.result-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px}.result-top h2{font-size:18px;letter-spacing:-.4px;margin:0}.result-top p{font-size:12px;color:var(--muted);margin:3px 0 0}.order-chip{font-size:11px;color:#637169;background:#edf0ed;padding:7px 10px;border-radius:6px}.shipment{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}.shipment-head{padding:24px 27px 21px;display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}.status-wrap{display:flex;align-items:center;gap:12px}.status-icon{height:40px;width:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:#eff8e5;color:var(--green)}.status-icon svg{width:20px}.status-title{font-weight:700;font-size:15px}.status-sub{font-size:12px;color:var(--muted);margin-top:1px}.eta{text-align:right}.eta label{display:block;text-transform:uppercase;letter-spacing:1px;font-size:9px;color:var(--muted);font-weight:700}.eta strong{font-size:16px;letter-spacing:-.3px}.progress{padding:20px 28px 22px;border-bottom:1px solid var(--line)}.progress-labels{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#8a9690;margin-bottom:10px}.progress-labels .active{color:var(--green);font-weight:700}.trackline{height:4px;background:#e9eeea;border-radius:9px;position:relative}.trackfill{height:100%;width:67%;background:var(--green);border-radius:9px;position:relative}.trackfill:after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;background:var(--lime);border:2px solid var(--green);border-radius:50%}.details{display:grid;grid-template-columns:1fr 1fr 1fr;padding:17px 27px;gap:14px}.detail label{display:block;text-transform:uppercase;letter-spacing:.8px;font-size:9px;color:#929c97;font-weight:700;margin-bottom:4px}.detail strong{font-size:12px;font-weight:650}.timeline{padding:9px 27px 23px}.timeline-heading{display:flex;align-items:center;justify-content:space-between;margin:8px 0 17px}.timeline-heading h3{font-size:13px;margin:0}.timeline-heading span{font-size:10px;color:var(--muted)}.event{display:grid;grid-template-columns:18px 1fr auto;gap:12px;position:relative;padding-bottom:18px}.event:not(:last-child):before{content:"";position:absolute;left:6px;top:14px;bottom:-1px;width:1px;background:#e4eae6}.dot{z-index:1;margin-top:3px;width:13px;height:13px;border:2px solid #d5ddd8;border-radius:50%;background:#fff}.event.done .dot{background:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 3px #fff}.event.current .dot{background:var(--lime);border-color:var(--green);box-shadow:0 0 0 3px #edf8dc}.event-title{font-size:12px;font-weight:650}.event-place{font-size:10px;color:var(--muted);margin-top:2px}.event-time{font-size:10px;color:#8a9690;text-align:right;white-space:nowrap;padding-top:2px}.event.pending .event-title,.event.pending .event-place{color:#9aa49f}.error{display:none;color:#f8d7ce;font-size:12px;margin:10px 0 0}.error.show{display:block}.foot{text-align:center;color:#8b9690;font-size:11px;margin-top:25px}.foot a{color:var(--green);text-decoration:none;font-weight:650}
+    @media(max-width:640px){.top{height:65px}.nav{width:calc(100% - 32px)}.nav-right{gap:14px}.nav-right>a{display:none}main{padding:45px 0 55px;width:calc(100% - 32px)}h1{letter-spacing:-1.8px}.intro{font-size:14px}.search-card{padding:17px}.search-row{flex-direction:column}.search-row input,.track-btn{height:50px;width:100%}.shipment-head{padding:19px;align-items:flex-start}.status-wrap{gap:9px}.eta strong{font-size:13px}.status-title{font-size:13px}.details{padding:15px 19px;gap:9px}.detail strong{font-size:11px}.timeline{padding:8px 19px 20px}.progress{padding:17px 20px 19px}.progress-labels{font-size:9px}.event{gap:9px}.event-time{font-size:9px}.result-top{align-items:center}}
+  </style>
+</head>
+<body>
+  <header class="top"><nav class="nav" aria-label="Main navigation"><div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3.5 7.5 8.5 4 8.5-4M12 12v8.5M7.5 5l9 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>parcelpath</div><div class="nav-right"><a href="#track">Track a parcel</a><button class="help" type="button" onclick="alert('Contact your delivery provider for shipment support.')">Need help?</button></div></nav></header>
+  <main id="track">
+    <div class="eyebrow">Delivery tracking</div>
+    <h1>Your parcel,<br>every step of the way.</h1>
+    <p class="intro">Enter your tracking number to see the latest delivery updates.</p>
+    <form class="search-card" id="trackForm">
+      <label class="search-label" for="tracking">Tracking number</label>
+      <div class="search-row"><input id="tracking" name="tracking" placeholder="e.g. PP-2849-1057" autocomplete="off" required aria-describedby="searchNote"><button class="track-btn" type="submit">Track parcel <span aria-hidden="true">→</span></button></div>
+      <p class="search-note" id="searchNote">Try the demo number <strong>PP-2849-1057</strong></p>
+      <p class="error" id="error" role="alert">We couldn't find that parcel. Check the number and try again.</p>
+    </form>
+    <section class="result" id="result" aria-live="polite" aria-label="Shipment tracking result">
+      <div class="result-top"><div><h2>Shipment details</h2><p>Here’s the latest on your delivery.</p></div><span class="order-chip" id="orderNumber">PP-2849-1057</span></div>
+      <article class="shipment">
+        <div class="shipment-head"><div class="status-wrap"><div class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7.5" cy="19" r="1.7" fill="currentColor"/><circle cx="17.5" cy="19" r="1.7" fill="currentColor"/></svg></div><div><div class="status-title">On its way</div><div class="status-sub">Your parcel is moving through the network</div></div></div><div class="eta"><label>Estimated delivery</label><strong>Wed, Nov 19</strong></div></div>
+        <div class="progress"><div class="progress-labels"><span class="active">Order placed</span><span class="active">In transit</span><span>Out for delivery</span><span>Delivered</span></div><div class="trackline"><div class="trackfill"></div></div></div>
+        <div class="details"><div class="detail"><label>From</label><strong>Douala, Cameroon</strong></div><div class="detail"><label>To</label><strong>Yaoundé, Cameroon</strong></div><div class="detail"><label>Service</label><strong>Standard delivery</strong></div></div>
+        <div class="timeline"><div class="timeline-heading"><h3>Tracking history</h3><span>All times local</span></div>
+          <div class="event done"><span class="dot"></span><div><div class="event-title">Parcel picked up</div><div class="event-place">Douala Distribution Centre</div></div><div class="event-time">Nov 16 · 9:42 AM</div></div>
+          <div class="event done"><span class="dot"></span><div><div class="event-title">Departed facility</div><div class="event-place">Douala Distribution Centre</div></div><div class="event-time">Nov 16 · 2:18 PM</div></div>
+          <div class="event current"><span class="dot"></span><div><div class="event-title">In transit to destination</div><div class="event-place">On the way to Yaoundé</div></div><div class="event-time">Nov 17 · 8:05 AM</div></div>
+          <div class="event pending"><span class="dot"></span><div><div class="event-title">Out for delivery</div><div class="event-place">Your local delivery route</div></div><div class="event-time">Pending</div></div>
+          <div class="event pending"><span class="dot"></span><div><div class="event-title">Delivered</div><div class="event-place">Destination address</div></div><div class="event-time">Pending</div></div>
+        </div>
+      </article>
+    </section>
+    <p class="foot">Need more help with a delivery? <a href="mailto:support@parcelpath.example">Contact support</a></p>
+  </main>
+  <script>
+    const form = document.querySelector('#trackForm');
+    const input = document.querySelector('#tracking');
+    const result = document.querySelector('#result');
+    const error = document.querySelector('#error');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = input.value.trim();
+      const validDemo = value.replaceAll(' ', '').toUpperCase() === 'PP-2849-1057';
+      result.classList.toggle('show', validDemo);
+      error.classList.toggle('show', !validDemo);
+      if (validDemo) {
+        document.querySelector('#orderNumber').textContent = value.toUpperCase();
+        result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    input.addEventListener('input', () => error.classList.remove('show'));
+  </script>
+</body>
+</html>
+
+
+
+<script> 
+  let age=17;
+  alert(age)
+  
+</script>
